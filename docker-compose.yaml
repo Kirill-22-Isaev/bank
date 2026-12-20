@@ -1,0 +1,26 @@
+services:
+  pg_account_service:
+    image: postgres:19.0-alpine3.25
+    container_name: pg_account_service
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_ACCOUNT_SERVICE_DB}
+      POSTGRES_USER: ${POSTGRES_ACCOUNT_SERVICE_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_ACCOUNT_SERVICE_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - pg_account_service_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_ACCOUNT_SERVICE_USER} -d ${POSTGRES_ACCOUNT_SERVICE_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  pg_account_service_data:
