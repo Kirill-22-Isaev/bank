@@ -2,6 +2,7 @@ __all__ = [
     "BankAccount",
     "Base",
     "EmailVerificationToken",
+    "LedgerEntry",
     "LedgerTransaction",
     "RefreshToken",
     "User",
@@ -10,6 +11,7 @@ __all__ = [
 from .bank_accounts import BankAccount
 from .base import Base
 from .email_verification_tokens import EmailVerificationToken
+from .ledger_entries import LedgerEntry
 from .ledger_transactions import LedgerTransaction
 from .refresh_tokens import RefreshToken
 from .users import User
