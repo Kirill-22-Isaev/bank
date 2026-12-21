@@ -1,7 +1,6 @@
 from datetime import date
 from enum import Enum
 
-from account_service.models.base import Base
 from sqlalchemy import (
     CheckConstraint,
     Index,
@@ -14,6 +13,8 @@ from sqlalchemy.orm import (
     Mapped,
     mapped_column,
 )
+
+from account_service.models.base import Base
 
 
 class UserStatus(str, Enum):

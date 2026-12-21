@@ -3,7 +3,6 @@ from datetime import datetime
 from decimal import Decimal
 from enum import Enum
 
-from account_service.models.base import Base
 from sqlalchemy import (
     CheckConstraint,
     DateTime,
@@ -17,6 +16,8 @@ from sqlalchemy.orm import (
     Mapped,
     mapped_column,
 )
+
+from account_service.models.base import Base
 
 
 class BankAccountStatus(str, Enum):
