@@ -1,14 +1,12 @@
 import asyncio
 from logging.config import fileConfig
 
+from account_service.models import Base
+from core.config import settings
 from sqlalchemy import pool
-
-from alembic import context
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from account_service.models.base import Base
-from account_service.models.users import User
-from core.config import settings
+from alembic import context
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

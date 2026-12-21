@@ -1,20 +1,19 @@
 import uuid
 from datetime import datetime
 
+from core.constants import naming_convention
 from sqlalchemy import (
-    MetaData,
     DateTime,
+    MetaData,
     func,
 )
 from sqlalchemy.orm import (
     DeclarativeBase,
-    declared_attr,
     Mapped,
+    declared_attr,
     mapped_column,
 )
-
 from utils.case_converter import camel_case_to_snake_case
-from core.constants import naming_convention
 
 
 class Base(DeclarativeBase):

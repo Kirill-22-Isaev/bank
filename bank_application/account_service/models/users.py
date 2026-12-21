@@ -1,20 +1,19 @@
 from datetime import date
 from enum import Enum
 
+from account_service.models.base import Base
 from sqlalchemy import (
+    CheckConstraint,
+    Index,
     String,
     UniqueConstraint,
-    CheckConstraint,
-    Enum as SQLAEnum,
     text,
-    Index,
 )
+from sqlalchemy import Enum as SQLAEnum
 from sqlalchemy.orm import (
     Mapped,
     mapped_column,
 )
-
-from account_service.models.base import Base
 
 
 class UserStatus(str, Enum):
