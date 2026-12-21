@@ -2,7 +2,13 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import CheckConstraint, Index, String, text
+from sqlalchemy import (
+    CheckConstraint,
+    Index,
+    String,
+    text,
+    DateTime,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import (
     Mapped,
@@ -36,11 +42,17 @@ class OutboxEvent(Base):
         JSONB,
         nullable=False,
     )
-    published_at: Mapped[datetime | None] = mapped_column(nullable=True)
+    published_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
     retry_count: Mapped[int] = mapped_column(
         nullable=False,
         default=0,
         server_default=text("0"),
     )
-    next_retry_at: Mapped[datetime | None] = mapped_column(nullable=True)
+    next_retry_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
     last_error: Mapped[str | None] = mapped_column(nullable=True)
