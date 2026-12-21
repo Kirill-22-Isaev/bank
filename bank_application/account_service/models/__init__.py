@@ -4,6 +4,7 @@ __all__ = [
     "EmailVerificationToken",
     "LedgerEntry",
     "LedgerTransaction",
+    "OutboxEvent",
     "RefreshToken",
     "User",
 ]
@@ -13,5 +14,6 @@ from .base import Base
 from .email_verification_tokens import EmailVerificationToken
 from .ledger_entries import LedgerEntry
 from .ledger_transactions import LedgerTransaction
+from .outbox_events import OutboxEvent
 from .refresh_tokens import RefreshToken
 from .users import User
