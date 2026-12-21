@@ -396,7 +396,7 @@ SQLA модели в проекте:
    - retry_count: INT, NOT NULL, DEFAULT 0 (количество попыток)
 
 8. inbox_events (чтобы не обработать повторно):
-   - event_id: UUID, PK
+   - id: UUID, PK
    - event_type: VARCHAR, NOT NULL
    - processed_at: TIMESTAMPTZ, NOT NULL, DEFAULT now()
 

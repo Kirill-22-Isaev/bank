@@ -4,10 +4,10 @@ from typing import Any
 
 from sqlalchemy import (
     CheckConstraint,
+    DateTime,
     Index,
     String,
     text,
-    DateTime,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import (
