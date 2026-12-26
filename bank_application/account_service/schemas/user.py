@@ -1,0 +1,46 @@
+import uuid
+from datetime import (
+    date,
+    datetime,
+)
+from typing import Annotated
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+)
+from pydantic_extra_types.phone_numbers import (
+    PhoneNumber,
+    PhoneNumberValidator,
+)
+
+from account_service.models.users import UserStatus
+
+E164PhoneNumber = Annotated[PhoneNumber, PhoneNumberValidator(number_format="E164")]
+
+
+class UserBase(BaseModel):
+    name: str
+    surname: str
+    patronymic: str | None = None
+    dob: date
+    address: str
+    email: EmailStr
+    phone: E164PhoneNumber
+
+
+class UserCreate(UserBase):
+    password: str = Field(min_length=8, max_length=128)
+    passport_series: str
+    passport_number: str
+
+
+class UserRead(UserBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    is_email_verified: bool
+    status: UserStatus
+    created_at: datetime
