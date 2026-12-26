@@ -11,7 +11,7 @@ from opentelemetry.sdk.trace import TracerProvider
 
 from account_service.api.middleware import RequestContextMiddleware
 from account_service.consumers.transaction_consumer import TransactionConsumer
-from core.config import settings
+from account_service.core.config import settings
 from core.logging.logging import setup_logging
 from core.observability.instrumentations import (
     instrument_fastapi,

@@ -9,7 +9,7 @@ from pydantic_settings import (
     SettingsConfigDict,
 )
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+BASE_DIR = Path(__file__).resolve().parents[1]
 
 
 class LoggingConfig(BaseModel):
@@ -30,14 +30,31 @@ class KafkaConfig(BaseModel):
 
 
 class DataBaseConfig(BaseModel):
-    url: PostgresDsn
+    host: str
+    port: int = 5432
+    database: str
+    user: str
+    password: str
+    echo: bool = False
+    echo_pool: bool = False
+    pool_size: int = 5
+    max_overflow: int = 10
+
+    @property
+    def url(self) -> PostgresDsn:
+        return PostgresDsn.build(
+            scheme="postgresql+asyncpg",
+            host=self.host,
+            port=self.port,
+            username=self.user,
+            password=self.password,
+            path=self.database,
+        )
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=[
-            BASE_DIR / ".env",
-        ],
+        env_file=None,
         case_sensitive=False,
         env_nested_delimiter="__",
         env_prefix="APP_CONFIG__",
@@ -49,4 +66,14 @@ class Settings(BaseSettings):
     logging: LoggingConfig
 
 
-settings = Settings()  # type: ignore[call-arg]
+def get_settings(env_path: str | Path) -> Settings:
+    class ServiceSettings(Settings):
+        model_config = SettingsConfigDict(
+            **Settings.model_config,
+            env_file=env_path,
+        )
+
+    return ServiceSettings() # type: ignore[call-arg]
+
+
+settings = Settings() # type: ignore[call-arg]

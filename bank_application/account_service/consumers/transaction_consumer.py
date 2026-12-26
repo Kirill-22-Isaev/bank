@@ -11,7 +11,7 @@ from aiokafka import AIOKafkaConsumer, OffsetAndMetadata, TopicPartition
 from opentelemetry import trace
 from opentelemetry.trace import SpanKind
 
-from core.config import settings
+from account_service.core.config import settings
 from core.logging.context import reset_log_context, set_log_context
 from core.observability.kafka import extract_kafka_headers
 
