@@ -1,7 +1,7 @@
 from fastapi import APIRouter, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from account_service.schemas.user import UserRead, UserCreate
+from account_service.schemas.user import UserCreate, UserRead
 
 router = APIRouter()
 

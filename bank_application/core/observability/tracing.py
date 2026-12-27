@@ -10,10 +10,16 @@ from opentelemetry.sdk.trace.export import (
     SpanExporter,
 )
 
-from core.config import settings
+from core.config import (
+    LoggingConfig,
+    ObservabilityConfig,
+)
 
 
-def setup_tracing() -> TracerProvider:
+def setup_tracing(
+    logging_config: LoggingConfig,
+    observability_config: ObservabilityConfig,
+) -> TracerProvider:
     """
     Инициализирует и регистрирует глобальный провайдер трассировки OpenTelemetry.
 
@@ -25,18 +31,18 @@ def setup_tracing() -> TracerProvider:
 
     resource = Resource.create(
         {
-            "service.name": settings.observability.service_name,
-            "deployment.environment.name": settings.logging.environment,
+            "service.name": observability_config.service_name,
+            "deployment.environment.name": logging_config.environment,
         }
     )
     provider = TracerProvider(resource=resource)
 
     exporter: SpanExporter
-    if settings.observability.console_export:
+    if observability_config.console_export:
         exporter = ConsoleSpanExporter()
     else:
         exporter = OTLPSpanExporter(
-            endpoint=settings.observability.otlp_endpoint,
+            endpoint=observability_config.otlp_endpoint,
             insecure=True,
         )
 

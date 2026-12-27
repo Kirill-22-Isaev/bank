@@ -1,0 +1,10 @@
+from account_service.core.config import settings
+from core.db_helper import DataBaseHelper
+
+db_helper = DataBaseHelper(
+    url=str(settings.db.url),
+    echo=settings.db.echo,
+    echo_pool=settings.db.echo_pool,
+    pool_size=settings.db.pool_size,
+    max_overflow=settings.db.max_overflow,
+)

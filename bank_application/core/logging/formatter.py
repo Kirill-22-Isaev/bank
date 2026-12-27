@@ -53,6 +53,12 @@ class JSONFormatter(logging.Formatter):
             "span_id": span_id,
         }
 
+        extra_fields = ("topic", "partition", "offset", "event_id")
+
+        for field in extra_fields:
+            if hasattr(record, field):
+                log_obj[field] = getattr(record, field)
+
         if record.exc_info:
             exc_type, exc_value, _ = record.exc_info
             log_obj["exception"] = {

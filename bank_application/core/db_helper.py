@@ -1,10 +1,10 @@
-from sqlalchemy.ext.asyncio import (
-    create_async_engine,
-    async_sessionmaker,
-    AsyncSession,
-)
+from collections.abc import AsyncGenerator
 
-from core.config import settings
+from sqlalchemy.ext.asyncio import (
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 
 
 class DataBaseHelper:
@@ -31,15 +31,9 @@ class DataBaseHelper:
             autocommit=False,
         )
 
-    async def get_session(self) -> AsyncSession:
+    async def get_session(self) -> AsyncGenerator[AsyncSession]:
         async with self.session_factory() as session:
-            return session
+            yield session
 
-
-db_helper = DataBaseHelper(
-    url=str(settings.db.url),
-    echo=settings.db.echo,
-    echo_pool=settings.db.echo_pool,
-    pool_size=settings.db.pool_size,
-    max_overflow=settings.db.max_overflow,
-)
+    async def dispose(self) -> None:
+        await self.engine.dispose()

@@ -12,10 +12,12 @@ from opentelemetry.sdk.trace import TracerProvider
 from account_service.api.middleware import RequestContextMiddleware
 from account_service.consumers.transaction_consumer import TransactionConsumer
 from account_service.core.config import settings
+from account_service.core.db import db_helper
 from core.logging.logging import setup_logging
 from core.observability.instrumentations import (
     instrument_fastapi,
     instrument_httpx,
+    instrument_sqlalchemy,
 )
 from core.observability.tracing import setup_tracing
 
@@ -24,15 +26,18 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    provider: TracerProvider = setup_tracing()
-
-    # instrument_sqlalchemy(engine) TODO: настроить движок
+    provider: TracerProvider = setup_tracing(
+        logging_config=settings.logging,
+        observability_config=settings.observability,
+    )
 
     setup_logging(
-        service_name=settings.observability.service_name,
+        logging_config=settings.logging,
+        observability_config=settings.observability,
     )
 
     instrument_httpx()
+    instrument_sqlalchemy(db_helper.engine)
 
     consumer: TransactionConsumer | None = None
     consumer_task: asyncio.Task[None] | None = None
@@ -66,6 +71,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
         provider.force_flush()
         provider.shutdown()
+
+        await db_helper.engine.dispose()
 
         logger.info("Account Service stopped")
 

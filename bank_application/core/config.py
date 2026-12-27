@@ -67,13 +67,5 @@ class Settings(BaseSettings):
 
 
 def get_settings(env_path: str | Path) -> Settings:
-    class ServiceSettings(Settings):
-        model_config = SettingsConfigDict(
-            **Settings.model_config,
-            env_file=env_path,
-        )
+    return Settings(_env_file=env_path) # type: ignore[call-arg]
 
-    return ServiceSettings() # type: ignore[call-arg]
-
-
-settings = Settings() # type: ignore[call-arg]

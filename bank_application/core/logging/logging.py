@@ -2,7 +2,10 @@ import logging
 import sys
 from typing import Any
 
-from core.config import settings
+from core.config import (
+    LoggingConfig,
+    ObservabilityConfig,
+)
 from core.logging.formatter import JSONFormatter
 
 
@@ -11,8 +14,8 @@ class BankStreamHandler(logging.StreamHandler[Any]):
 
 
 def setup_logging(
-    service_name: str,
-    log_level: str | None = None,
+        logging_config: LoggingConfig,
+        observability_config: ObservabilityConfig,
 ) -> None:
     """
     Настраивает корневой логгер для вывода структурированных JSON-логов в stdout.
@@ -26,29 +29,26 @@ def setup_logging(
     log_level: Уровень логирования. Если не передан, берется из настроек приложения.
     """
 
-    if log_level is None:
-        log_level = settings.logging.level
-
     logger = logging.getLogger()
-    logger.setLevel(log_level)
+    logger.setLevel(logging_config.level.upper())
 
     for handler in logger.handlers:
         if isinstance(handler, BankStreamHandler):
-            handler.setLevel(log_level)
+            handler.setLevel(logging_config.level)
             handler.setFormatter(
                 JSONFormatter(
-                    service_name=service_name,
-                    environment=settings.logging.environment,
+                    service_name=observability_config.service_name,
+                    environment=logging_config.environment,
                 )
             )
             return
 
     handler = BankStreamHandler(stream=sys.stdout)
-    handler.setLevel(log_level)
+    handler.setLevel(logging_config.level)
     handler.setFormatter(
         JSONFormatter(
-            service_name=service_name,
-            environment=settings.logging.environment,
+            service_name=observability_config.service_name,
+            environment=logging_config.environment,
         )
     )
 

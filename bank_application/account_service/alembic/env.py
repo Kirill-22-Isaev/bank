@@ -2,7 +2,7 @@ import asyncio
 from logging.config import fileConfig
 
 from account_service.models import Base
-from core.config import settings
+from account_service.core.config import settings
 from sqlalchemy import pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
 

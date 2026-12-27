@@ -21,7 +21,10 @@ MessageHandler = Callable[[dict[str, Any]], Awaitable[None]]
 
 
 class TransactionConsumer:
-    def __init__(self, handler: MessageHandler):
+    def __init__(
+        self,
+        handler: MessageHandler,
+    ):
         self.handler = handler
 
         self.consumer = AIOKafkaConsumer(
@@ -44,12 +47,12 @@ class TransactionConsumer:
 
     async def run(self) -> None:
         async for message in self.consumer:
-            context, request_id = extract_kafka_headers(message)
+            context, request_id = extract_kafka_headers(message.headers)
 
             tokens = set_log_context(request_id=request_id)
 
             try:
-                payload: dict[str, Any] = json.loads(message.value.decode())
+                payload: dict[str, Any] = json.loads(message.value.decode("utf-8"))
 
                 with self.tracer.start_as_current_span(
                     "process_transaction_command",
@@ -63,8 +66,7 @@ class TransactionConsumer:
                         TopicPartition(
                             topic=message.topic,
                             partition=message.partition,
-                        ),
-                        OffsetAndMetadata(
+                        ): OffsetAndMetadata(
                             offset=message.offset + 1,
                             metadata="",
                         ),
