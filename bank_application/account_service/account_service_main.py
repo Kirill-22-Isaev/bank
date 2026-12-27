@@ -9,7 +9,7 @@ from contextlib import (
 from fastapi import FastAPI
 from opentelemetry.sdk.trace import TracerProvider
 
-from account_service.api.middleware import RequestContextMiddleware
+from core.middleware.request_context import RequestContextMiddleware
 from account_service.consumers.transaction_consumer import TransactionConsumer
 from account_service.core.config import settings
 from account_service.core.db import db_helper
