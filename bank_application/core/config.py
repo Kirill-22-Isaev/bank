@@ -12,6 +12,10 @@ from pydantic_settings import (
 BASE_DIR = Path(__file__).resolve().parents[1]
 
 
+class SecurityConfig(BaseModel):
+    email_verification_token_ttl: int = 86400
+
+
 class LoggingConfig(BaseModel):
     level: str
     environment: str
@@ -64,6 +68,7 @@ class Settings(BaseSettings):
     observability: ObservabilityConfig
     kafka: KafkaConfig
     logging: LoggingConfig
+    security: SecurityConfig
 
 
 def get_settings(env_path: str | Path) -> Settings:

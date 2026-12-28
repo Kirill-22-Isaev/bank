@@ -61,7 +61,7 @@ class JSONFormatter(logging.Formatter):
 
         if record.exc_info:
             exc_type, exc_value, _ = record.exc_info
-            log_obj["exception"] = {
+            log_obj["exceptions"] = {
                 "type": exc_type.__name__ if exc_type is not None else "UnknownException",
                 "message": str(exc_value) if exc_value is not None else "",
                 "stacktrace": self.formatException(record.exc_info),

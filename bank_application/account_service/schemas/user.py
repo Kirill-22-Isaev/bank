@@ -37,6 +37,14 @@ class UserCreate(UserBase):
     passport_number: str
 
 
+class UserCreateInternal(UserBase):
+    hashed_password: str
+    passport_series: str
+    passport_number: str
+    is_email_verified: bool = False
+    status: UserStatus = UserStatus.PENDING_VERIFICATION
+
+
 class UserRead(UserBase):
     model_config = ConfigDict(from_attributes=True)
 

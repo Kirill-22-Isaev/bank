@@ -1,9 +1,13 @@
-from fastapi import APIRouter, status
-from sqlalchemy.ext.asyncio import AsyncSession
+import logging
 
+from fastapi import APIRouter, status
+
+from account_service.dependencies.db import SessionDep
 from account_service.schemas.user import UserCreate, UserRead
+from account_service.services.user import create_user_service
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
 @router.post(
@@ -14,6 +18,18 @@ router = APIRouter()
 )
 async def register_user(
     user: UserCreate,
-    session: AsyncSession,
-):
-    pass
+    session: SessionDep,
+) -> UserRead:
+    logger.info("Registering new user")
+
+    created_user = await create_user_service(
+        user=user,
+        session=session,
+    )
+
+    logger.info(
+        "User registration completed. user_id=%s",
+        created_user.id,
+    )
+
+    return created_user
