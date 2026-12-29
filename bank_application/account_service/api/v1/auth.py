@@ -1,6 +1,8 @@
 import logging
+import uuid
+from typing import Annotated
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Header, status
 
 from account_service.dependencies.db import SessionDep
 from account_service.schemas.user import UserCreate, UserRead
@@ -19,11 +21,19 @@ logger = logging.getLogger(__name__)
 async def register_user(
     user: UserCreate,
     session: SessionDep,
+    correlation_id: Annotated[
+        uuid.UUID | None,
+        Header(alias="X-Correlation-ID"),
+    ] = None,
 ) -> UserRead:
+    if correlation_id is None:
+        correlation_id = uuid.uuid4()
+
     logger.info("Registering new user")
 
     created_user = await create_user_service(
         user=user,
+        correlation_id=correlation_id,
         session=session,
     )
 

@@ -1,6 +1,7 @@
 import uuid
 from datetime import datetime
 
+from core.constants import naming_convention
 from sqlalchemy import (
     DateTime,
     MetaData,
@@ -12,8 +13,6 @@ from sqlalchemy.orm import (
     declared_attr,
     mapped_column,
 )
-
-from core.constants import naming_convention
 from utils.case_converter import camel_case_to_snake_case
 
 

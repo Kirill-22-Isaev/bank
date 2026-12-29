@@ -1,5 +1,6 @@
-from account_service.core.config import settings
 from core.db_helper import DataBaseHelper
+
+from account_service.core.config import settings
 
 db_helper = DataBaseHelper(
     url=str(settings.db.url),

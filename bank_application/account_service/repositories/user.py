@@ -1,6 +1,6 @@
 from sqlalchemy import (
-    select,
     func,
+    select,
 )
 from sqlalchemy.ext.asyncio import AsyncSession
 

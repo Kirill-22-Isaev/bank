@@ -6,20 +6,24 @@ from contextlib import (
     suppress,
 )
 
-from fastapi import FastAPI
-from opentelemetry.sdk.trace import TracerProvider
-
-from core.middleware.request_context import RequestContextMiddleware
-from account_service.consumers.transaction_consumer import TransactionConsumer
-from account_service.core.config import settings
-from account_service.core.db import db_helper
 from core.logging.logging import setup_logging
+from core.middleware.request_context import RequestContextMiddleware
 from core.observability.instrumentations import (
     instrument_fastapi,
     instrument_httpx,
     instrument_sqlalchemy,
 )
 from core.observability.tracing import setup_tracing
+from fastapi import FastAPI
+from opentelemetry.sdk.trace import TracerProvider
+
+from account_service.api import router as api_router
+from account_service.consumers.transaction_consumer import TransactionConsumer
+from account_service.core.config import settings
+from account_service.core.db import db_helper
+from account_service.exceptions.http_exception_handlers import (
+    register_exception_handlers,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -82,5 +86,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.add_middleware(RequestContextMiddleware)
+app.include_router(api_router)
+register_exception_handlers(app)
 
 instrument_fastapi(app)

@@ -1,12 +1,12 @@
 import asyncio
 from logging.config import fileConfig
 
-from account_service.models import Base
-from account_service.core.config import settings
+from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from alembic import context
+from account_service.core.config import settings
+from account_service.models import Base
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -77,6 +77,10 @@ def do_run_migrations(connection):
     context.configure(
         connection=connection,
         target_metadata=target_metadata,
+        autogenerate_plugins=[
+            "alembic.autogenerate.*",
+            "alembic.ext.checkconstraint_byname",
+        ],
     )
 
     with context.begin_transaction():

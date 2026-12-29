@@ -33,10 +33,6 @@ class User(Base):
             r"phone ~ '^\+[1-9]\d{1,14}$'",
             name="phone_number_constraint",
         ),
-        CheckConstraint(
-            "dob<=CURRENT_DATE",
-            name="dob_constraint",
-        ),
         Index(
             "uq_users_email_lower",
             text("lower(email)"),

@@ -1,9 +1,8 @@
 import uuid
-
 from datetime import (
+    UTC,
     datetime,
     timedelta,
-    timezone,
 )
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -20,7 +19,7 @@ async def create_email_verification_token_repository(
     db_email_verification_token = EmailVerificationToken(
         user_id=user_id,
         token_hash=token_hash,
-        expires_at=datetime.now(tz=timezone.utc)
+        expires_at=datetime.now(tz=UTC)
         + timedelta(seconds=settings.security.email_verification_token_ttl),
     )
 

@@ -7,13 +7,20 @@ from collections.abc import (
 )
 from typing import Any
 
-from aiokafka import AIOKafkaConsumer, OffsetAndMetadata, TopicPartition
+from aiokafka import (
+    AIOKafkaConsumer,
+    OffsetAndMetadata,
+    TopicPartition,
+)
+from core.logging.context import (
+    reset_log_context,
+    set_log_context,
+)
+from core.observability.kafka import extract_kafka_headers
 from opentelemetry import trace
 from opentelemetry.trace import SpanKind
 
 from account_service.core.config import settings
-from core.logging.context import reset_log_context, set_log_context
-from core.observability.kafka import extract_kafka_headers
 
 logger = logging.getLogger(__name__)
 
@@ -71,6 +78,15 @@ class TransactionConsumer:
                             metadata="",
                         ),
                     }
+                )
+
+                logger.info(
+                    "Transaction message processed",
+                    extra={
+                        "topic": message.topic,
+                        "partition": message.partition,
+                        "offset": message.offset,
+                    },
                 )
 
             except asyncio.CancelledError:
